@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<style>
+:root {
+  --sprinkle: #e569a0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #aaf0d1;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+.sprinkle {
+  position: absolute;
+  border-radius: 100vh;
+  z-index: 0;
+  animation: bounce-in-sprinkles 0.5s forwards;
+  box-shadow: 1.5vh 1.5vh 0 rgba(0, 0, 0, 0.25);
+  background-color: var(--sprinkle);
+}
+
+.one  { transform: rotate(60deg);    top: 30%; left: 90%; animation-delay: 1s; }
+.two  { transform: rotate(-60deg);   top: 70%; left: 67%; animation-delay: 1.5s; }
+.three { transform: rotate(10deg);   top: 20%; left: 44%; animation-delay: 1.25s; }
+.four  { transform: rotate(-30deg);  top: 60%; left: 87%; animation-delay: 1s; }
+.five  { transform: rotate(67deg);   top: 88%; left: 22%; animation-delay: 1.5s; }
+.six   { transform: rotate(90deg);   top: 47%; left: 32%; animation-delay: 1.5s; }
+.seven { transform: rotate(-45deg);  top: 20%; left: 63%; animation-delay: 1.25s; }
+.eight { transform: rotate(20deg);   top: 80%; left: 50%; animation-delay: 1s; }
+.nine  { transform: rotate(-120deg); top: 80%; left: 490px; animation-delay: 1.5s; }
+.ten   { transform: rotate(-10deg);  top: 12.5%; left: 450px; animation-delay: 1s; }
+.eleven { transform: rotate(50deg);  top: 30%; left: 70px; animation-delay: 1.25s; }
+.twelve { transform: rotate(-20deg); top: 50%; left: 250px; animation-delay: 1s; }
+
+@keyframes bounce-in-sprinkles {
+  0%   { opacity: 0; height: 0; width: 0; }
+  20%  { opacity: 1; }
+  80%  { height: 7.66667vh; width: 2.875vh; }
+  100% { height: 6.66667vh; width: 2.5vh; }
+}
+</style>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build-a-Bowl</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #f7fdfc;
+      color: #333;
+    }
+    header {
+      background-color: #7ed6df;
+      padding: 1rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      color: #2d3436;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #dff9fb;
+    }
+    nav a {
+      text-decoration: none;
+      color: #0984e3;
+      font-weight: bold;
+      margin: 0 1rem;
+    }
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+    }
+    .cart-icon span {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: red;
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 5px;
+      border-radius: 50%;
+    }
+    .hero {
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero h2 {
+      color: #2d3436;
+      font-size: 2rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #636e72;
+    }
+    .menu-section {
+      padding: 2rem;
+    }
+    .menu-section h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .menu-item {
+      margin: 1rem auto;
+      padding: 1rem;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 500px;
+      cursor: pointer;
+    }
+    .menu-item h3 {
+      margin: 0 0 0.5rem;
+    }
+    .dropdown {
+      display: none;
+      margin-top: 0.5rem;
+    }
+    .dropdown button {
+      margin-right: 1rem;
+      padding: 0.5rem 1rem;
+      background-color: #74b9ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.1s ease-in-out;
+    }
+    .dropdown button:active {
+      transform: scale(0.95);
+    }
+    .dropdown label {
+      margin-left: 1rem;
+      cursor: pointer;
+    }
+    .nutrition-label {
+      display: none;
+      margin-top: 1rem;
+      background-color: #f1f2f6;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    #cart-panel {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 350px;
+      height: 100%;
+      background-color: #ffeaa7;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+      padding: 2rem 1rem;
+      overflow-y: auto;
+      transition: right 0.3s ease-in-out;
+      z-index: 1000;
+    }
+    #cart-panel.open {
+      right: 0;
+    }
+    #cart-panel h3 {
+      margin-top: 0;
+    }
+    #cart-panel ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    #cart-panel li {
+      margin-bottom: 0.5rem;
+    }
+    #purchase-options {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+    }
+    #purchase-options label {
+      display: block;
+      margin: 0.5rem 0;
+    }
+    #order-button {
+      display: block;
+      margin: 2rem auto 0;
+      padding: 0.7rem 2rem;
+      background-color: #00b894;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+
+<style>
+  body {
+    
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    color: #444;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3 {
+    color: #ff69b4;
+    text-shadow: 1px 1px 2px rgba(255, 105, 180, 0.3);
+  }
+
+  .fun-button {
+    background-color: #ffb6c1;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+  }
+
+  .fun-button:hover {
+    background-color: #ff69b4;
+    transform: scale(1.05);
+  }
+
+  input, textarea, select {
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #fff0f5;
+    transition: border 0.3s ease;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: #ff69b4;
+    outline: none;
+  }
+
+  .fun-shadow {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    background-color: white;
+  }
+
+  .sprinkle {
+    position: absolute;
+    width: 8px;
+    height: 25px;
+    background-color: #e569a0;
+    border-radius: 50px;
+    animation: fall 5s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+
+<style>
+  body {
+    
+    background-size: cover;
+    background-repeat: repeat;
+    background-position: center;
+  }
+</style>
+
+<style>
+  body {
+    background-image: url('sprinkle-bg-v2.png');
+    background-size: cover;
+    background-repeat: repeat;
+    background-position: center;
+  }
+</style>
+</head>
+<body>
+<img src="candy-header.png" alt="Candy Header" style="width: 100%; display: block;">
+<div class="sprinkle" style="left: 0vw; animation-delay: 0.0s;"></div>
+<div class="sprinkle" style="left: 5vw; animation-delay: 0.3s;"></div>
+<div class="sprinkle" style="left: 10vw; animation-delay: 0.6s;"></div>
+<div class="sprinkle" style="left: 15vw; animation-delay: 0.8999999999999999s;"></div>
+<div class="sprinkle" style="left: 20vw; animation-delay: 1.2s;"></div>
+<div class="sprinkle" style="left: 25vw; animation-delay: 1.5s;"></div>
+<div class="sprinkle" style="left: 30vw; animation-delay: 1.7999999999999998s;"></div>
+<div class="sprinkle" style="left: 35vw; animation-delay: 2.1s;"></div>
+<div class="sprinkle" style="left: 40vw; animation-delay: 2.4s;"></div>
+<div class="sprinkle" style="left: 45vw; animation-delay: 2.6999999999999997s;"></div>
+<div class="sprinkle" style="left: 50vw; animation-delay: 3.0s;"></div>
+<div class="sprinkle" style="left: 55vw; animation-delay: 3.3s;"></div>
+<div class="sprinkle" style="left: 60vw; animation-delay: 3.5999999999999996s;"></div>
+<div class="sprinkle" style="left: 65vw; animation-delay: 3.9s;"></div>
+<div class="sprinkle" style="left: 70vw; animation-delay: 4.2s;"></div>
+<div class="sprinkle" style="left: 75vw; animation-delay: 4.5s;"></div>
+<div class="sprinkle" style="left: 80vw; animation-delay: 4.8s;"></div>
+<div class="sprinkle" style="left: 85vw; animation-delay: 5.1s;"></div>
+<div class="sprinkle" style="left: 90vw; animation-delay: 5.3999999999999995s;"></div>
+<div class="sprinkle" style="left: 95vw; animation-delay: 5.7s;"></div>
+<div class="sprinkle one"></div>
+<div class="sprinkle two"></div>
+<div class="sprinkle three"></div>
+<div class="sprinkle four"></div>
+<div class="sprinkle five"></div>
+<div class="sprinkle six"></div>
+<div class="sprinkle seven"></div>
+<div class="sprinkle eight"></div>
+<div class="sprinkle nine"></div>
+<div class="sprinkle ten"></div>
+<div class="sprinkle eleven"></div>
+<div class="sprinkle twelve"></div>
+  <header>
+    <h1>Build-a-Bowl</h1>
+    <p>Healthy. Custom. Kid-Approved.</p>
+  </header>
+
+  <nav>
+    <div>
+      <a href="#about">About</a>
+      <a href="#weeklymenu">Weekly Menu</a>
+    </div>
+    <div class="cart-icon" onclick="toggleCart()">
+      🛒 Cart <span id="cart-count">0</span>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h2>Frozen Treats Built Your Way!</h2>
+    <p>Protein-packed, kid-friendly, and always delicious. Pick your base, mix your flavors, and make it yours!</p>
+  </section>
+
+  <section class="menu-section" id="weeklymenu">
+    <h2>Weekly Ice Cream Menu</h2>
+    <div id="menu-container"></div>
+  </section>
+
+  <div id="cart-panel">
+    <h3>Your Cart</h3>
+    <button id="closeCartBtn" onclick="toggleCart()" style="position:absolute; top:10px; right:10px; background:red; color:white; border:none; padding:5px 10px; cursor:pointer;">X</button>
+    <ul id="cart-items"></ul>
+    <div id="purchase-options">
+      <h4>Select Purchase Type:</h4>
+      <label><input type="radio" name="purchaseType" value="subscription" checked /> $20/month Subscription</label>
+      <label><input type="radio" name="purchaseType" value="onetime" /> One-Time Purchase</label>
+    </div>
+    <div id="delivery-options" style="margin-top:1rem;">
+      <h4>Choose Delivery Day:</h4>
+      <select id="delivery-day" style="width: 100%; padding: 0.5rem; border-radius: 6px;">
+        <option value="Friday">Friday</option>
+        <option value="Saturday">Saturday</option>
+        <option value="Sunday">Sunday</option>
+      </select>
+      <h4 style="margin-top:1rem;">Choose Delivery Time:</h4>
+<div style="display:flex; gap:0.5rem;">
+  <input type="number" id="delivery-hour" min="1" max="12" value="12" style="flex:1; padding:0.5rem; border-radius:6px; text-align:center;" />
+  <input type="number" id="delivery-minute" min="0" max="59" value="00" style="flex:1; padding:0.5rem; border-radius:6px; text-align:center;" />
+  <select id="delivery-period" style="flex:1; padding:0.5rem; border-radius:6px;">
+    <option value="AM">AM</option>
+    <option value="PM">PM</option>
+  </select>
+</div>
+    </div>
+    <button id="order-button" onclick="submitOrder()">Order</button>
+  </div>
+
+  <section class="hero" id="about">
+    <h2>About Build-a-Bowl</h2>
+    <p>We bring the joy of custom frozen desserts to your neighborhood! Whether you're after protein, fun, or just something cold and delicious — we’ve got a bowl for you.</p>
+  </section>
+
+  
+
+  
+<section class="hero" id="subscription-signup">
+  <h2>Subscribe to Build-a-Bowl</h2>
+  <p>Join our $20/month subscription for weekly deliveries!</p>
+  <form style="max-width: 400px; margin: auto; display: flex; flex-direction: column; gap: 1rem;">
+    <input type="text" placeholder="Full Name" required style="padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;" />
+    <input type="email" placeholder="Email Address" required style="padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;" />
+    <input type="text" placeholder="Card Number" required maxlength="19" style="padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;" />
+    <div style="display: flex; gap: 1rem;">
+      <input type="text" placeholder="MM/YY" required maxlength="5" style="flex: 1; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;" />
+      <input type="text" placeholder="CVV" required maxlength="4" style="flex: 1; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;" />
+    </div>
+    <button type="submit" style="padding: 0.7rem; background-color: #00b894; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Sign Up</button>
+  </form>
+</section>
+
+
+  <footer>
+    <p>&copy; 2025 Build-a-Bowl. All rights reserved.</p>
+  </footer>
+
+  <script>
+    let cartItems = [];
+
+    function toggleDropdown(id) {
+      const dropdown = document.getElementById(id);
+      dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+    }
+
+    function toggleLabel(id) {
+      const label = document.getElementById(id);
+      label.style.display = label.style.display === "block" ? "none" : "block";
+    }
+
+    function updateCart(flavorId, originalName) {
+      const checkbox = document.getElementById(`kidCheckbox${flavorId}`);
+      let name = originalName;
+      if (checkbox && checkbox.checked) {
+        name = originalName.replace(" Protein Ice Cream", "");
+      }
+      cartItems.push(name);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartList = document.getElementById("cart-items");
+      const cartCount = document.getElementById("cart-count");
+      cartList.innerHTML = "";
+
+      cartItems.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          ${index + 1}. ${item}
+          <button onclick="removeCartItem(${index})" style="margin-left: 10px; background: red; color: white; border: none; padding: 2px 6px; border-radius: 4px; cursor: pointer;">
+            🗑️
+          </button>
+        `;
+        cartList.appendChild(li);
+      });
+
+      cartCount.textContent = cartItems.length;
+    }
+
+    function removeCartItem(index) {
+      cartItems.splice(index, 1);
+      renderCart();
+    }
+
+    function toggleCart() {
+      const cartPanel = document.getElementById("cart-panel");
+      cartPanel.classList.toggle("open");
+    }
+
+    
+function submitOrder() {
+  const type = document.querySelector('input[name="purchaseType"]:checked').value;
+  const day = document.getElementById("delivery-day").value;
+  const hour = document.getElementById("delivery-hour").value;
+  const minute = document.getElementById("delivery-minute").value;
+  const period = document.getElementById("delivery-period").value;
+  const time = `${hour}:${minute} ${period}`;
+  const items = cartItems.join(", ");
+
+  if (type === "onetime") {
+    const params = new URLSearchParams();
+    params.append("items", items);
+    params.append("day", day);
+    params.append("time", time);
+    window.location.href = "checkout-styled.html?" + params.toString();
+  } else {
+    alert(`Order placed!
+Type: ${type}
+Items: ${items}
+Delivery: ${day} at ${time}`);
+  }
+}
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const flavors = [
+        "Watermelon Sorbet", "Strawberry Sorbet", "Vanilla", "Chocolate",
+        "Frosted Lemonade Protein Ice Cream", "Birthday Cake Batter Protein Ice Cream",
+        "Cosmic Brownie Protein Ice Cream", "Blueberry Cheesecake Protein Ice Cream",
+        "OREO Cookies & Cream Protein Ice Cream", "Biscoff Protein Ice Cream",
+        "Apple Pie Protein Ice Cream", "Cinnamon Toast Crunch Cheesecake Protein Ice Cream"
+      ];
+      const nutritionLabels = [
+  "<strong>Calories:</strong> 92<br><strong>Protein:</strong> 2g<br><strong>Carbohydrates:</strong> 22g<br><strong>Fat:</strong> 0g",
+  "<strong>Calories:</strong> 96<br><strong>Protein:</strong> 2g<br><strong>Carbohydrates:</strong> 24g<br><strong>Fat:</strong> 0g",
+  "<strong>Calories:</strong> 75<br><strong>Protein:</strong> 2g<br><strong>Carbohydrates:</strong> 8g<br><strong>Fat:</strong> 4g",
+  "<strong>Calories:</strong> 210<br><strong>Protein:</strong> 30g<br><strong>Carbohydrates:</strong> 4g<br><strong>Fat:</strong> 2.5g",
+  "<strong>Calories:</strong> 246<br><strong>Protein:</strong> 35g<br><strong>Carbohydrates:</strong> 22g<br><strong>Fat:</strong> 2g",
+  "<strong>Calories:</strong> 255<br><strong>Protein:</strong> 36g<br><strong>Carbohydrates:</strong> 17g<br><strong>Fat:</strong> 4g",
+  "<strong>Calories:</strong> 297<br><strong>Protein:</strong> 42g<br><strong>Carbohydrates:</strong> 21g<br><strong>Fat:</strong> 5g",
+  "<strong>Calories:</strong> 342<br><strong>Protein:</strong> 38g<br><strong>Carbohydrates:</strong> 43g<br><strong>Fat:</strong> 2g",
+  "<strong>Calories:</strong> 255<br><strong>Protein:</strong> 36g<br><strong>Carbohydrates:</strong> 17g<br><strong>Fat:</strong> 4g",
+  "<strong>Calories:</strong> 231<br><strong>Protein:</strong> 36g<br><strong>Carbohydrates:</strong> 15g<br><strong>Fat:</strong> 3g",
+  "<strong>Calories:</strong> 285<br><strong>Protein:</strong> 36g<br><strong>Carbohydrates:</strong> 33g<br><strong>Fat:</strong> 1g",
+  "<strong>Calories:</strong> 301<br><strong>Protein:</strong> 44g<br><strong>Carbohydrates:</strong> 20g<br><strong>Fat:</strong> 5g"
+];
+
+      const container = document.getElementById("menu-container");
+      flavors.forEach((flavor, i) => {
+        const isSorbet = flavor.toLowerCase().includes("sorbet");
+        const menuItem = document.createElement("div");
+        menuItem.className = "menu-item";
+        menuItem.setAttribute("onclick", `toggleDropdown('dropdown${i}')`);
+        menuItem.innerHTML = `
+          <h3>${flavor}</h3>
+          <div class="dropdown" id="dropdown${i}">
+            <button onclick="event.stopPropagation(); toggleLabel('label${i}')">Nutrition</button>
+            <button onclick="event.stopPropagation(); updateCart(${i}, '${flavor}')">Add to Cart</button>
+            ${!isSorbet ? `<label><input type="checkbox" id="kidCheckbox${i}" onclick="event.stopPropagation();" /> KIDs Version??</label>` : ""}
+            <div class="nutrition-label" id="label${i}">${nutritionLabels[i]}</div>
+          </div>
+        `;
+        container.appendChild(menuItem);
+      });
+    });
+  </script>
+</body>
+</html>
